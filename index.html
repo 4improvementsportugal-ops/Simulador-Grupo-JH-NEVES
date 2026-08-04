@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de Venda | Grupo JH Neves</title>
+<meta name="description" content="Descubra em 3 minutos o que está a travar a venda da sua casa e quanto tempo falta para chegar ao mercado. Diagnóstico gratuito do Grupo JH Neves.">
+
+<!-- ========================================================
+  INTEGRACOES: SUBSTITUIR ANTES DE PUBLICAR
+  PIXEL_ID      → ID do Meta Pixel deste cliente
+  WEBHOOK_URL   → URL do webhook GoHighLevel deste cliente
+  CHAVE_UNICA   → chave única deste projeto
+  NOME_ORIGEM   → nome da origem no webhook
+  PREFIXO_PAIS  → 351
+======================================================== -->
+<script>
+  var PIXEL_ID            = 'PIXEL_ID_AQUI';
+  var WEBHOOK_URL         = 'WEBHOOK_URL_AQUI';
+  var NOME_ORIGEM         = 'Grupo JH Neves: Diagnóstico de Venda';
+  var PREFIXO_PAIS        = '351';
+  var CHAVE_UNICA         = 'diag_jhn_venda';
+  var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
+  var PIXEL_ATIVO   = PIXEL_ID.indexOf('AQUI') === -1;
+  var WEBHOOK_ATIVO = WEBHOOK_URL.indexOf('AQUI') === -1;
+
+  function carregarPixel() {
+    if (!PIXEL_ATIVO || window.fbq) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function temConsentimento() {
+    try { return localStorage.getItem(CHAVE_CONSENTIMENTO) === 'aceite'; }
+    catch(e) { return false; }
+  }
+  if (temConsentimento()) carregarPixel();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --principal:#096D5A;
+    --destaque:#FFFFFF;
+    --fundo:#FFFFFF;
+    --texto:#2E2E2E;
+    --suave:#6b7270;
+    --linha:#e4e7e6;
+    --erro:#e53935;
+    --erroFundo:#fff5f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--fundo);
+    color:var(--texto);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    font-size:16px;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{width:100%;max-width:660px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:34px 0 46px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:url("fundo.jpg") center 38%/cover no-repeat;
+    opacity:.13;filter:saturate(.85);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.35) 82%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.35) 82%,transparent 100%);
+    pointer-events:none;z-index:0;
+    animation:casaEntra 1.6s cubic-bezier(.22,.7,.3,1) both;
+  }
+  .hero::after{
+    content:'';position:absolute;left:50%;top:46%;
+    transform:translate(-50%,-50%);
+    width:min(860px,160vw);height:min(600px,118vw);
+    background:radial-gradient(closest-side, rgba(255,255,255,.62), rgba(255,255,255,.3) 58%, rgba(255,255,255,0) 80%);
+    pointer-events:none;z-index:0;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  @keyframes casaEntra{from{opacity:0;transform:scale(1.05)}to{opacity:.13;transform:none}}
+  @keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hero .wrap > *{opacity:0;animation:subir .72s cubic-bezier(.22,.7,.3,1) forwards}
+  .hero .wrap > *:nth-child(1){animation-delay:.05s}
+  .hero .wrap > *:nth-child(2){animation-delay:.15s}
+  .hero .wrap > *:nth-child(3){animation-delay:.25s}
+  .hero .wrap > *:nth-child(4){animation-delay:.36s}
+  .hero .wrap > *:nth-child(5){animation-delay:.47s}
+  .hero .wrap > *:nth-child(6){animation-delay:.58s}
+  .hero .wrap > *:nth-child(7){animation-delay:.68s}
+  .marca{display:flex;justify-content:center;margin-bottom:30px}
+  .marca img{height:52px;width:auto;display:block}
+  .etiqueta{
+    display:inline-block;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;color:var(--principal);
+    background:rgba(9,109,90,.08);
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  h1{
+    font-family:'Bricolage Grotesque',system-ui,sans-serif;
+    font-weight:700;
+    font-size:clamp(30px,7.8vw,45px);
+    line-height:1.06;
+    letter-spacing:-.035em;
+    color:var(--texto);
+    font-optical-sizing:auto;
+  }
+  .italico{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    font-style:italic;font-weight:300;
+    font-size:clamp(18px,4.4vw,23px);
+    line-height:1.36;
+    letter-spacing:-.01em;
+    color:var(--principal);
+    margin-top:13px;
+  }
+  .apoio{
+    font-size:16px;color:var(--suave);
+    margin:20px auto 0;max-width:520px;font-weight:300;
+  }
+  .btn{
+    display:inline-block;width:100%;max-width:400px;
+    background:var(--principal);color:var(--destaque);
+    border:none;border-radius:10px;
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:600;
+    padding:17px 26px;margin-top:28px;cursor:pointer;
+    transition:background .2s,transform .1s;
+  }
+  .btn:hover{background:#07584a}
+  .btn:active{transform:scale(.99)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .selos{
+    margin-top:18px;font-size:12.5px;color:var(--suave);
+    letter-spacing:.02em;
+  }
+
+  /* ---------- QUIZ ---------- */
+  .quiz{padding:8px 0 60px;display:none}
+  .quiz.ativo{display:block}
+  .barra{height:4px;background:var(--linha);border-radius:99px;overflow:hidden}
+  .barra i{display:block;height:100%;width:25%;background:var(--principal);border-radius:99px;transition:width .35s ease}
+  .passoLabel{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--suave);font-weight:600;margin:14px 0 26px;
+  }
+  .passo{display:none}
+  .passo.ativo{display:block;animation:entra .3s ease}
+  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2{
+    font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;
+    font-size:clamp(23px,5.6vw,30px);line-height:1.16;
+    letter-spacing:-.03em;margin-bottom:6px;
+  }
+  .h2sub{font-size:15px;color:var(--suave);font-weight:300;margin-bottom:26px}
+
+  .campo{margin-bottom:26px}
+  .campo.oculto{display:none}
+  .pergunta{font-size:15.5px;font-weight:600;margin-bottom:4px}
+  .nota{font-size:13px;color:var(--suave);font-weight:300;margin-bottom:12px}
+
+  .grelha{display:grid;gap:9px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g1{grid-template-columns:1fr}
+
+  .op{
+    background:#fff;border:1.5px solid var(--linha);border-radius:10px;
+    padding:14px 15px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;
+    color:var(--texto);text-align:left;cursor:pointer;width:100%;
+    transition:border-color .15s,background .15s;
+    display:flex;align-items:center;gap:10px;line-height:1.35;
+  }
+  .op:hover{border-color:#b9c5c2}
+  .op[aria-pressed="true"]{
+    border-color:var(--principal);background:rgba(9,109,90,.06);font-weight:500;
+  }
+  .g4 .op{justify-content:center;text-align:center;padding:14px 6px}
+  .marca-op{
+    width:18px;height:18px;flex:0 0 18px;border:1.5px solid #c6cfcd;
+    border-radius:5px;position:relative;transition:.15s;
+  }
+  .redondo .marca-op{border-radius:50%}
+  .op[aria-pressed="true"] .marca-op{border-color:var(--principal);background:var(--principal)}
+  .op[aria-pressed="true"] .marca-op::after{
+    content:'';position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .redondo .op[aria-pressed="true"] .marca-op::after{
+    left:4px;top:4px;width:6px;height:6px;border:none;background:#fff;
+    border-radius:50%;transform:none;
+  }
+
+  input[type=text],input[type=tel],input[type=email],select{
+    width:100%;background:#fff;border:1.5px solid var(--linha);border-radius:10px;
+    padding:14px 15px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;color:var(--texto);
+    transition:border-color .15s;appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7270' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;background-size:18px;
+    padding-right:42px;
+  }
+  input:focus,select:focus,.op:focus-visible,.btn:focus-visible{
+    outline:none;border-color:var(--principal);box-shadow:0 0 0 3px rgba(9,109,90,.16);
+  }
+  .op:focus-visible,.btn:focus-visible{box-shadow:0 0 0 3px rgba(9,109,90,.3)}
+
+  .campo.invalido .op,
+  .campo.invalido input,
+  .campo.invalido select{border-color:var(--erro);background:var(--erroFundo)}
+  .msgErro{display:none;color:var(--erro);font-size:13px;margin-top:8px;font-weight:500}
+  .campo.invalido .msgErro{display:block}
+
+  .consent{
+    display:flex;gap:11px;align-items:flex-start;font-size:13.5px;
+    color:var(--suave);font-weight:300;line-height:1.5;cursor:pointer;
+  }
+  .consent input{width:19px;height:19px;flex:0 0 19px;margin-top:2px;accent-color:var(--principal)}
+  .consent a{color:var(--principal)}
+
+  .navegacao{display:flex;gap:12px;align-items:center;margin-top:8px}
+  .voltar{
+    background:none;border:none;color:var(--suave);font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:15px;padding:16px 4px;cursor:pointer;
+  }
+  .voltar:hover{color:var(--texto)}
+  .continuar{
+    flex:1;background:var(--principal);color:var(--destaque);border:none;border-radius:10px;
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:16.5px;font-weight:600;padding:16px 20px;cursor:pointer;
+    transition:background .2s;
+  }
+  .continuar:hover{background:#07584a}
+  .continuar:disabled{opacity:.6;cursor:default}
+  .rodapeQuiz{font-size:12px;color:var(--suave);text-align:center;margin-top:16px;font-weight:300}
+
+  /* ---------- BANNER ---------- */
+  .cookies{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;
+    border-top:1px solid var(--linha);box-shadow:0 -6px 24px rgba(0,0,0,.07);
+    padding:16px 22px 18px;display:none;
+  }
+  .cookies.mostrar{display:block}
+  .cookiesInner{
+    max-width:660px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  }
+  .cookiesTxt{flex:1;min-width:220px;font-size:13px;color:var(--suave);font-weight:300;line-height:1.5}
+  .cookiesBtns{display:flex;gap:9px}
+  .bAceitar{background:var(--principal);color:#fff;border:none;border-radius:8px;padding:11px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+  .bRecusar{background:#fff;color:var(--suave);border:1.5px solid var(--linha);border-radius:8px;padding:11px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;cursor:pointer}
+
+  @media (max-width:420px){
+    .cookiesBtns{width:100%}
+    .bAceitar,.bRecusar{flex:1}
+    .g4{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .hero .wrap > *{opacity:1!important}
+    .hero::before{opacity:.13}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div class="marca"><img src="logo.png" alt="Grupo JH Neves"></div>
+    <span class="etiqueta">Diagnóstico gratuito de prontidão</span>
+    <h1>O que está a faltar para a sua casa vender?</h1>
+    <p class="italico">Muitas vezes não é o preço. É um papel que ninguém pediu a tempo.</p>
+    <p class="apoio">Mostramos o que já tem tratado, o que falta e quanto tempo isso lhe custa até vender. Tudo com a mesma equipa: mediação, crédito habitação e seguros.</p>
+    <button class="btn" id="comecar" type="button">Quero o meu diagnóstico</button>
+    <p class="selos">3 minutos · Sem compromisso · Resultado imediato</p>
+  </div>
+</header>
+
+<!-- ================= QUIZ ================= -->
+<main class="quiz" id="quiz">
+  <div class="wrap">
+    <div class="barra" aria-hidden="true"><i id="progresso"></i></div>
+    <p class="passoLabel" id="passoLabel">Passo 1 de 4</p>
+
+    <!-- PASSO 1 -->
+    <section class="passo ativo" id="p1">
+      <h2>Comecemos pelo imóvel</h2>
+      <p class="h2sub">Só precisamos do essencial para perceber o seu caso.</p>
+
+      <div class="campo" id="c_tipo">
+        <p class="pergunta" id="l_tipo">Que tipo de imóvel pretende vender?</p>
+        <div class="grelha g2 redondo" role="group" aria-labelledby="l_tipo">
+          <button type="button" class="op" data-campo="tipo" data-valor="Apartamento" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Apartamento</button>
+          <button type="button" class="op" data-campo="tipo" data-valor="Moradia" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Moradia</button>
+          <button type="button" class="op" data-campo="tipo" data-valor="Terreno" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Terreno</button>
+          <button type="button" class="op" data-campo="tipo" data-valor="Outro" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Outro</button>
+        </div>
+        <p class="msgErro">Escolha o tipo de imóvel para continuar.</p>
+      </div>
+
+      <div class="campo" id="c_tipologia">
+        <p class="pergunta" id="l_tipologia">Tipologia</p>
+        <div class="grelha g4 redondo" role="group" aria-labelledby="l_tipologia">
+          <button type="button" class="op" data-campo="tipologia" data-valor="T0/T1" aria-pressed="false">T0/T1</button>
+          <button type="button" class="op" data-campo="tipologia" data-valor="T2" aria-pressed="false">T2</button>
+          <button type="button" class="op" data-campo="tipologia" data-valor="T3" aria-pressed="false">T3</button>
+          <button type="button" class="op" data-campo="tipologia" data-valor="T4+" aria-pressed="false">T4+</button>
+        </div>
+        <p class="msgErro">Indique a tipologia do imóvel.</p>
+      </div>
+
+      <div class="campo" id="c_local">
+        <label class="pergunta" for="localizacao">Localização</label>
+        <p class="nota">Concelho e freguesia.</p>
+        <input type="text" id="localizacao" placeholder="Ex: Setúbal, São Sebastião" autocomplete="address-level2">
+        <p class="msgErro">Diga onde fica o imóvel.</p>
+      </div>
+
+      <div class="navegacao">
+        <button type="button" class="continuar" data-avanca="2">Continuar</button>
+      </div>
+    </section>
+
+    <!-- PASSO 2 -->
+    <section class="passo" id="p2">
+      <h2>O que já tem em mãos</h2>
+      <p class="h2sub">Os documentos definem grande parte do tempo até vender.</p>
+
+      <div class="campo" id="c_docs">
+        <p class="pergunta" id="l_docs">Que documentos já tem?</p>
+        <p class="nota">Selecione todos os que já tem consigo.</p>
+        <div class="grelha g1" role="group" aria-labelledby="l_docs">
+          <button type="button" class="op" data-doc="caderneta" data-rotulo="Caderneta predial" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Caderneta predial</button>
+          <button type="button" class="op" data-doc="certidao" data-rotulo="Certidão permanente do registo" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Certidão permanente do registo</button>
+          <button type="button" class="op" data-doc="licenca" data-rotulo="Licença de utilização" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Licença de utilização</button>
+          <button type="button" class="op" data-doc="energetico" data-rotulo="Certificado energético" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Certificado energético</button>
+          <button type="button" class="op" data-doc="nenhum" data-rotulo="Nenhum / não sei" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Nenhum / não sei</button>
+        </div>
+        <p class="msgErro">Escolha pelo menos uma opção.</p>
+      </div>
+
+      <div class="campo" id="c_encargo">
+        <p class="pergunta" id="l_encargo">O imóvel tem algum encargo?</p>
+        <div class="grelha g1 redondo" role="group" aria-labelledby="l_encargo">
+          <button type="button" class="op" data-campo="encargo" data-valor="Não, está livre" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Não, está livre</button>
+          <button type="button" class="op" data-campo="encargo" data-valor="Hipoteca / crédito" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Hipoteca / crédito</button>
+          <button type="button" class="op" data-campo="encargo" data-valor="Penhora / processo" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Penhora / processo</button>
+          <button type="button" class="op" data-campo="encargo" data-valor="Usufruto" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Usufruto</button>
+          <button type="button" class="op" data-campo="encargo" data-valor="Não sei" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Não sei</button>
+        </div>
+        <p class="msgErro">Escolha uma opção para continuar.</p>
+      </div>
+
+      <div class="navegacao">
+        <button type="button" class="voltar" data-volta="1">Voltar</button>
+        <button type="button" class="continuar" data-avanca="3">Continuar</button>
+      </div>
+    </section>
+
+    <!-- PASSO 3 -->
+    <section class="passo" id="p3">
+      <h2>Ajude nos a perceber a sua situação</h2>
+      <p class="h2sub">O contexto muda a estratégia e o prazo de venda.</p>
+
+      <div class="campo" id="c_motivo">
+        <label class="pergunta" for="motivo">Por que motivo pretende vender?</label>
+        <select id="motivo">
+          <option value="">Escolha uma opção</option>
+          <option>Vou mudar de casa</option>
+          <option>Recebi uma herança</option>
+          <option>Quero rentabilizar o investimento</option>
+          <option>Mudança de vida</option>
+          <option>Vou emigrar</option>
+          <option>Outro</option>
+        </select>
+        <p class="msgErro">Indique o motivo da venda.</p>
+      </div>
+
+      <div class="campo" id="c_prazo">
+        <p class="pergunta" id="l_prazo">Com que urgência quer vender?</p>
+        <div class="grelha g1 redondo" role="group" aria-labelledby="l_prazo">
+          <button type="button" class="op" data-campo="prazo" data-valor="O mais rápido possível" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>O mais rápido possível</button>
+          <button type="button" class="op" data-campo="prazo" data-valor="Até 3 meses" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Até 3 meses</button>
+          <button type="button" class="op" data-campo="prazo" data-valor="3 a 6 meses" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>3 a 6 meses</button>
+          <button type="button" class="op" data-campo="prazo" data-valor="Mais de 6 meses" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Mais de 6 meses</button>
+          <button type="button" class="op" data-campo="prazo" data-valor="Estou só a explorar a ideia" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Estou só a explorar a ideia</button>
+        </div>
+        <p class="msgErro">Escolha o prazo que pretende.</p>
+      </div>
+
+      <div class="campo" id="c_ocupacao">
+        <p class="pergunta" id="l_ocupacao">Estado atual do imóvel</p>
+        <div class="grelha g2 redondo" role="group" aria-labelledby="l_ocupacao">
+          <button type="button" class="op" data-campo="ocupacao" data-valor="Vivo lá" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Vivo lá</button>
+          <button type="button" class="op" data-campo="ocupacao" data-valor="Está vazio" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Está vazio</button>
+          <button type="button" class="op" data-campo="ocupacao" data-valor="Está arrendado" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Está arrendado</button>
+          <button type="button" class="op" data-campo="ocupacao" data-valor="Uso ocasional" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Uso ocasional</button>
+        </div>
+        <p class="msgErro">Diga nos como está o imóvel neste momento.</p>
+      </div>
+
+      <div class="campo" id="c_mercado">
+        <p class="pergunta" id="l_mercado">Já está à venda?</p>
+        <div class="grelha g1 redondo" role="group" aria-labelledby="l_mercado">
+          <button type="button" class="op" data-campo="mercado" data-valor="Não, ainda não" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Não, ainda não</button>
+          <button type="button" class="op" data-campo="mercado" data-valor="Sim, em exclusivo" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Sim, em exclusivo</button>
+          <button type="button" class="op" data-campo="mercado" data-valor="Sim, sem exclusivo" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Sim, sem exclusivo</button>
+          <button type="button" class="op" data-campo="mercado" data-valor="Sim, por conta própria" aria-pressed="false"><span class="marca-op" aria-hidden="true"></span>Sim, por conta própria</button>
+        </div>
+        <p class="msgErro">Escolha uma opção para continuar.</p>
+      </div>
+
+      <div class="campo oculto" id="c_tempoMercado">
+        <label class="pergunta" for="tempoMercado">Há quanto tempo está no mercado?</label>
+        <select id="tempoMercado">
+          <option value="">Escolha uma opção</option>
+          <option>Menos de 1 mês</option>
+          <option>1 a 3 meses</option>
+          <option>3 a 6 meses</option>
+          <option>Mais de 6 meses</option>
+        </select>
+        <p class="msgErro">Indique há quanto tempo o imóvel está anunciado.</p>
+      </div>
+
+      <div class="navegacao">
+        <button type="button" class="voltar" data-volta="2">Voltar</button>
+        <button type="button" class="continuar" data-avanca="4">Continuar</button>
+      </div>
+    </section>
+
+    <!-- PASSO 4 -->
+    <section class="passo" id="p4">
+      <h2>Receber o seu diagnóstico</h2>
+      <p class="h2sub">Preparamos o resultado com o seu nome e enviamos já a seguir.</p>
+
+      <div class="campo" id="c_nome">
+        <label class="pergunta" for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Ex: Maria Neves" autocomplete="name">
+        <p class="msgErro">Escreva o seu nome completo.</p>
+      </div>
+
+      <div class="campo" id="c_tel">
+        <label class="pergunta" for="tel">Telemóvel</label>
+        <input type="tel" id="tel" placeholder="Ex: 964 607 177" autocomplete="tel" inputmode="tel">
+        <p class="msgErro">Escreva um número de telemóvel válido.</p>
+      </div>
+
+      <div class="campo" id="c_email">
+        <label class="pergunta" for="email">Email</label>
+        <input type="email" id="email" placeholder="Ex: maria@email.com" autocomplete="email" inputmode="email">
+        <p class="msgErro">Escreva um email válido.</p>
+      </div>
+
+      <div class="campo" id="c_rgpd">
+        <label class="consent" for="rgpd">
+          <input type="checkbox" id="rgpd">
+          <span>Autorizo o Grupo JH Neves a contactar me sobre o meu diagnóstico.</span>
+        </label>
+        <p class="msgErro">Precisamos da sua autorização para lhe enviar o diagnóstico.</p>
+      </div>
+
+      <div class="navegacao">
+        <button type="button" class="voltar" data-volta="3">Voltar</button>
+        <button type="button" class="continuar" id="finalizarBtn">Ver o meu diagnóstico</button>
+      </div>
+      <p class="rodapeQuiz">Os seus dados servem apenas para lhe apresentarmos o diagnóstico e falarmos consigo.</p>
+    </section>
+  </div>
+</main>
+
+<!-- ================= BANNER DE CONSENTIMENTO ================= -->
+<aside class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Consentimento de cookies">
+  <div class="cookiesInner">
+    <p class="cookiesTxt">Usamos cookies de publicidade para medir os resultados das nossas campanhas. Pode recusar: o diagnóstico funciona na mesma.</p>
+    <div class="cookiesBtns">
+      <button type="button" class="bRecusar" id="recusar">Recusar</button>
+      <button type="button" class="bAceitar" id="aceitar">Aceitar</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  'use strict';
+
+  var A = {
+    tipo:'', tipologia:'', localizacao:'',
+    documentos:[], docsRotulos:[], encargo:'',
+    motivo:'', prazo:'', ocupacao:'', mercado:'', tempoMercado:'',
+    nome:'', tel:'', email:''
+  };
+  var passoAtual = 1;
+  var aEnviar = false;
+
+  var $  = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- banner de consentimento ---------- */
+  var banner = $('#cookies');
+  try {
+    if(localStorage.getItem(CHAVE_CONSENTIMENTO) === null) banner.classList.add('mostrar');
+  } catch(e){ banner.classList.add('mostrar'); }
+
+  $('#aceitar').addEventListener('click', function(){
+    try { localStorage.setItem(CHAVE_CONSENTIMENTO,'aceite'); } catch(e){}
+    banner.classList.remove('mostrar');
+    carregarPixel();
+  });
+  $('#recusar').addEventListener('click', function(){
+    try { localStorage.setItem(CHAVE_CONSENTIMENTO,'recusado'); } catch(e){}
+    banner.classList.remove('mostrar');
+  });
+
+  /* ---------- arranque do quiz ---------- */
+  $('#comecar').addEventListener('click', function(){
+    $('#hero').style.display = 'none';
+    $('#quiz').classList.add('ativo');
+    window.scrollTo(0,0);
+  });
+
+  /* ---------- opções de escolha única ---------- */
+  $$('.op[data-campo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var campo = b.getAttribute('data-campo');
+      var valor = b.getAttribute('data-valor');
+      $$('.op[data-campo="'+campo+'"]').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      A[campo] = valor;
+      limpar(b.closest('.campo'));
+
+      if(campo === 'tipo'){
+        var ct = $('#c_tipologia');
+        if(valor === 'Terreno'){ ct.classList.add('oculto'); A.tipologia = ''; limparSelecao('tipologia'); }
+        else { ct.classList.remove('oculto'); }
+      }
+      if(campo === 'mercado'){
+        var cm = $('#c_tempoMercado');
+        if(valor === 'Não, ainda não'){ cm.classList.add('oculto'); A.tempoMercado=''; $('#tempoMercado').value=''; }
+        else { cm.classList.remove('oculto'); }
+      }
+    });
+  });
+
+  function limparSelecao(campo){
+    $$('.op[data-campo="'+campo+'"]').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+  }
+
+  /* ---------- documentos: multi seleção com opção exclusiva ---------- */
+  $$('.op[data-doc]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var chave = b.getAttribute('data-doc');
+      var ativo = b.getAttribute('aria-pressed') === 'true';
+
+      if(chave === 'nenhum'){
+        $$('.op[data-doc]').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed', ativo ? 'false' : 'true');
+      } else {
+        var nen = document.querySelector('.op[data-doc="nenhum"]');
+        nen.setAttribute('aria-pressed','false');
+        b.setAttribute('aria-pressed', ativo ? 'false' : 'true');
+      }
+
+      A.documentos = []; A.docsRotulos = [];
+      $$('.op[data-doc]').forEach(function(o){
+        if(o.getAttribute('aria-pressed') === 'true'){
+          A.documentos.push(o.getAttribute('data-doc'));
+          A.docsRotulos.push(o.getAttribute('data-rotulo'));
+        }
+      });
+      limpar($('#c_docs'));
+    });
+  });
+
+  /* ---------- inputs ---------- */
+  ['localizacao','nome','tel','email','motivo','tempoMercado'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ limpar(el.closest('.campo')); });
+    el.addEventListener('change', function(){ limpar(el.closest('.campo')); });
+  });
+  $('#rgpd').addEventListener('change', function(){ limpar($('#c_rgpd')); });
+
+  /* ---------- validação ---------- */
+  function marcar(el){ el.classList.add('invalido'); }
+  function limpar(el){ if(el) el.classList.remove('invalido'); }
+
+  function validar(passo){
+    var falhas = [];
+    if(passo === 1){
+      if(!A.tipo) falhas.push($('#c_tipo'));
+      if(A.tipo !== 'Terreno' && !A.tipologia) falhas.push($('#c_tipologia'));
+      var loc = $('#localizacao').value.trim();
+      if(loc.length < 3) falhas.push($('#c_local')); else A.localizacao = loc;
+    }
+    if(passo === 2){
+      if(!A.documentos.length) falhas.push($('#c_docs'));
+      if(!A.encargo) falhas.push($('#c_encargo'));
+    }
+    if(passo === 3){
+      var mot = $('#motivo').value;
+      if(!mot) falhas.push($('#c_motivo')); else A.motivo = mot;
+      if(!A.prazo) falhas.push($('#c_prazo'));
+      if(!A.ocupacao) falhas.push($('#c_ocupacao'));
+      if(!A.mercado) falhas.push($('#c_mercado'));
+      if(A.mercado && A.mercado !== 'Não, ainda não'){
+        var tm = $('#tempoMercado').value;
+        if(!tm) falhas.push($('#c_tempoMercado')); else A.tempoMercado = tm;
+      }
+    }
+    if(passo === 4){
+      var nome = $('#nome').value.trim();
+      if(nome.length < 3 || nome.indexOf(' ') === -1) falhas.push($('#c_nome')); else A.nome = nome;
+      var tel = $('#tel').value.trim();
+      if(tel.replace(/\D/g,'').length < 9) falhas.push($('#c_tel')); else A.tel = tel;
+      var em = $('#email').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(em)) falhas.push($('#c_email')); else A.email = em;
+      if(!$('#rgpd').checked) falhas.push($('#c_rgpd'));
+    }
+    falhas.forEach(marcar);
+    if(falhas.length){
+      falhas[0].scrollIntoView({behavior:'smooth', block:'center'});
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- navegação ---------- */
+  function irPara(n){
+    passoAtual = n;
+    $$('.passo').forEach(function(s){ s.classList.remove('ativo'); });
+    $('#p'+n).classList.add('ativo');
+    $('#progresso').style.width = (n*25)+'%';
+    $('#passoLabel').textContent = 'Passo '+n+' de 4';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  $$('.continuar[data-avanca]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(validar(passoAtual)) irPara(parseInt(b.getAttribute('data-avanca'),10));
+    });
+  });
+  $$('.voltar').forEach(function(b){
+    b.addEventListener('click', function(){ irPara(parseInt(b.getAttribute('data-volta'),10)); });
+  });
+
+  /* ---------- motor de diagnóstico ---------- */
+  function tem(k){ return A.documentos.indexOf(k) > -1; }
+
+  function diagnosticar(){
+    var doc = 100, est = 78;
+
+    if(!tem('caderneta'))  doc -= 10;
+    if(!tem('certidao'))   doc -= 10;
+    if(!tem('licenca'))    doc -= 15;
+    if(!tem('energetico')) doc -= 25;
+    if(tem('nenhum'))      doc -= 5;
+
+    if(A.encargo === 'Hipoteca / crédito')  doc -= 5;
+    if(A.encargo === 'Penhora / processo')  doc -= 30;
+    if(A.encargo === 'Usufruto')            doc -= 20;
+    if(A.encargo === 'Não sei')             doc -= 10;
+
+    if(A.ocupacao === 'Está vazio')     est += 15;
+    if(A.ocupacao === 'Vivo lá')        est += 5;
+    if(A.ocupacao === 'Uso ocasional')  est += 5;
+    if(A.ocupacao === 'Está arrendado') est -= 30;
+
+    if(A.tempoMercado === '3 a 6 meses')    est -= 12;
+    if(A.tempoMercado === 'Mais de 6 meses') est -= 22;
+    if(A.prazo === 'Estou só a explorar a ideia') est -= 10;
+
+    doc = Math.max(0, Math.min(100, doc));
+    est = Math.max(0, Math.min(100, est));
+    var global = Math.round(doc*0.60 + est*0.40);
+
+    var tempo, nota;
+    if(global >= 80){ tempo='4 a 8 semanas';    nota='A sua casa está pronta a ir a mercado.'; }
+    else if(global >= 65){ tempo='6 a 10 semanas'; nota='Está quase: faltam ajustes pontuais.'; }
+    else if(global >= 50){ tempo='2 a 4 meses';    nota='Há pontos a resolver antes de anunciar.'; }
+    else if(global >= 35){ tempo='4 a 6 meses';    nota='Vários travões vão atrasar a venda.'; }
+    else { tempo='Mais de 6 meses'; nota='Sem intervenção, a venda vai arrastar se.'; }
+
+    var faltam = [];
+    if(!tem('caderneta'))  faltam.push('Caderneta predial');
+    if(!tem('certidao'))   faltam.push('Certidão permanente do registo');
+    if(!tem('licenca'))    faltam.push('Licença de utilização');
+    if(!tem('energetico')) faltam.push('Certificado energético');
+
+    var travoes = [];
+    if(!tem('energetico')) travoes.push('Falta o certificado energético: é obrigatório por lei para anunciar o imóvel');
+    if(A.encargo === 'Penhora / processo') travoes.push('Penhora sobre o imóvel: tem de ser levantada antes da escritura');
+    if(A.ocupacao === 'Está arrendado') travoes.push('Imóvel arrendado: reduz o número de compradores e afeta o preço');
+    if(A.encargo === 'Usufruto') travoes.push('Usufruto ativo: o usufrutuário tem de consentir na venda');
+    if(A.tempoMercado === 'Mais de 6 meses') travoes.push('Demasiado tempo no mercado: anúncio antigo transmite perceção de problema');
+    if(A.mercado === 'Sim, em exclusivo') travoes.push('Contrato de exclusividade ativo: só pode mudar de agência no fim do contrato');
+    if(faltam.length >= 3) travoes.push('Faltam '+faltam.length+' documentos: reunir tudo pode levar semanas, comece já');
+
+    return {
+      documentacao: doc,
+      estado: est,
+      global: global,
+      tempo: tempo,
+      nota: nota,
+      faltam: faltam,
+      travoes: travoes.slice(0,3)
+    };
+  }
+
+  /* ---------- telefone em E.164 ---------- */
+  function normalizarTel(v){
+    var d = (v||'').replace(/\D/g,'');
+    if(!d) return '';
+    if(d.indexOf('00') === 0) d = d.slice(2);
+    if(d.length === 9) d = PREFIXO_PAIS + d;
+    return '+' + d;
+  }
+
+  /* ---------- webhook ---------- */
+  function enviarWebhook(tel, first, last, D, eventId){
+    var payload = {
+      name: A.nome,
+      first_name: first,
+      last_name: last,
+      phone: tel,
+      email: A.email,
+
+      timestamp: new Date().toISOString(),
+      origem: NOME_ORIGEM,
+      pagina_url: window.location.href,
+      event_id: eventId,
+      consentimento_rgpd: 'Sim',
+
+      imovel_tipo: A.tipo,
+      imovel_tipologia: A.tipologia || 'Não aplicável',
+      imovel_localizacao: A.localizacao,
+      documentos_que_tem: A.docsRotulos.join(', '),
+      documentos_em_falta: D.faltam.length ? D.faltam.join(', ') : 'Nenhum',
+      encargos: A.encargo,
+      motivo_venda: A.motivo,
+      prazo_venda: A.prazo,
+      ocupacao: A.ocupacao,
+      ja_no_mercado: A.mercado,
+      tempo_no_mercado: A.tempoMercado || 'Não aplicável',
+
+      score_documentacao: D.documentacao,
+      score_estado: D.estado,
+      score_global: D.global,
+      tempo_estimado: D.tempo,
+      travoes: D.travoes.length ? D.travoes.join(' | ') : 'Nenhum travão identificado',
+
+      raw: JSON.stringify(A)
+    };
+
+    if(!WEBHOOK_ATIVO){
+      console.log('[MODO DEMO] payload do lead:', payload);
+      return;
+    }
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function(e){ console.error('Falha no envio do lead:', e); });
+  }
+
+  /* ---------- finalizar ---------- */
+  var btn = $('#finalizarBtn');
+  btn.addEventListener('click', function(){
+    if(!validar(4)) return;
+    finalizar();
+  });
+
+  function finalizar(){
+    if(aEnviar) return;
+    aEnviar = true;
+    btn.disabled = true;
+    btn.textContent = 'A preparar o seu diagnóstico…';
+
+    var D       = diagnosticar();
+    var tel     = normalizarTel(A.tel);
+    var partes  = (A.nome||'').trim().split(/\s+/);
+    var first   = partes[0]||'', last = partes.slice(1).join(' ')||'';
+    var eventId = 'lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+
+    try {
+      sessionStorage.setItem(CHAVE_UNICA, JSON.stringify({A:A, D:D, eventId:eventId, ts:Date.now()}));
+    } catch(e){}
+
+    if(PIXEL_ATIVO && typeof fbq === 'function'){
+      fbq('init', PIXEL_ID, { em:A.email, ph:tel, fn:first, ln:last });
+      fbq('track','Lead', {
+        content_name: NOME_ORIGEM,
+        content_category: 'Grupo JH Neves'
+      }, { eventID: eventId });
+    }
+
+    enviarWebhook(tel, first, last, D, eventId);
+
+    var jaFoi = false;
+    var ir = function(){ if(jaFoi) return; jaFoi = true; window.location.href = 'resultado.html'; };
+    setTimeout(ir, 800);
+    setTimeout(ir, 2500);
+  }
+
+})();
+</script>
+</body>
+</html>
